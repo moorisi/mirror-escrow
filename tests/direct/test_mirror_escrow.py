@@ -13,6 +13,10 @@ HASH = hashlib.sha256(BODY).hexdigest()
 AMOUNT = 1000
 
 
+def hex_address(address):
+    return "0x" + address.hex() if isinstance(address, bytes) else str(address).lower()
+
+
 @pytest.fixture
 def setup(direct_deploy, direct_vm, direct_alice, direct_bob, monkeypatch):
     contract = direct_deploy("contracts/mirror_escrow.py", sdk_version="v0.2.16")
@@ -21,7 +25,7 @@ def setup(direct_deploy, direct_vm, direct_alice, direct_bob, monkeypatch):
 
     class Payout:
         def __init__(self, address):
-            self.address = str(address).lower()
+            self.address = hex_address(address)
 
         def emit_transfer(self, *, value):
             transfers.append((self.address, int(value)))
@@ -31,7 +35,7 @@ def setup(direct_deploy, direct_vm, direct_alice, direct_bob, monkeypatch):
     direct_vm.origin = direct_alice
     direct_vm.value = AMOUNT
     direct_vm.warp("2025-01-01T12:00:00+00:00")
-    return contract, str(direct_bob).lower(), transfers
+    return contract, hex_address(direct_bob), transfers
 
 
 def fund(contract, beneficiary, package="picocolors", version="1.1.1", path="LICENSE", size=None):
@@ -91,7 +95,7 @@ def test_expiry_refunds_only_the_sponsor_and_preserves_other_escrows(setup, dire
         contract.refund(key)
     assert contract.get_escrow(key)["state"] == "refunded"
     assert contract.locked_wei() == str(AMOUNT)
-    assert transfers == [(str(direct_alice).lower(), AMOUNT)]
+    assert transfers == [(hex_address(direct_alice), AMOUNT)]
 
 
 @pytest.mark.parametrize("fields", [{"version": "latest"}, {"path": "../LICENSE"}, {"size": 0}, {"package": "@org/name"}])
