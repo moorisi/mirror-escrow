@@ -1,0 +1,113 @@
+{
+  "network": "studionet",
+  "revision": "60b3bcbe79cbda9e4444d0d22a03f18d2573302d",
+  "source_sha256": "36de44bd7fda0115febf9ab59603a03f0a2db54c8b1ffefb9b0716c6ad488acc",
+  "artifact": {
+    "package": "picocolors",
+    "version": "1.1.1",
+    "path": "LICENSE",
+    "size": 787,
+    "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+  },
+  "mirrors": [
+    "https://cdn.jsdelivr.net/npm/picocolors@1.1.1/LICENSE",
+    "https://unpkg.com/picocolors@1.1.1/LICENSE"
+  ],
+  "beneficiary": "0xC8eE213Fc8fE85bb943f6eDD6411844dD206350B",
+  "deposit_wei": "1000000000000000",
+  "transactions": [
+    {
+      "label": "deploy",
+      "sender": "0x13Cc5154722dbC24842B0a24446E6e74c4BDf635",
+      "test_fee_deposit_wei": "25000000000002588",
+      "evm_hash": "0xd82a226e9c00b696f87e598905d08649b166df43a525c4ca1f1c97068a34e5bf",
+      "hash": "0xd82a226e9c00b696f87e598905d08649b166df43a525c4ca1f1c97068a34e5bf",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5
+    },
+    {
+      "label": "fund-escrow",
+      "sender": "0xc05E8f0Fb2DAA3c0eCe6DcEB89215cd11755F4a7",
+      "test_fee_deposit_wei": "125000000000002588",
+      "evm_hash": "0xc2b5913bf403b8bc7deec2cfb36492bd17377080c0ac71d262f14e7107e71fa4",
+      "hash": "0xc2b5913bf403b8bc7deec2cfb36492bd17377080c0ac71d262f14e7107e71fa4",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "result": "0"
+    },
+    {
+      "label": "deliver-artifact",
+      "sender": "0x531991a3523DA81A522cA9F44BEBb975eFa7fB6A",
+      "test_fee_deposit_wei": "125000000000002588",
+      "evm_hash": "0xcf7a83046f1fc83894ca820d1578ceabc71b39684698eed005645305e15dd0c4",
+      "hash": "0xcf7a83046f1fc83894ca820d1578ceabc71b39684698eed005645305e15dd0c4",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "agree": 3,
+      "votes": 5,
+      "result": {
+        "matched": true,
+        "mirrors": [
+          {
+            "bytes": 787,
+            "http": 200,
+            "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+          },
+          {
+            "bytes": 787,
+            "http": 200,
+            "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+          }
+        ]
+      }
+    }
+  ],
+  "beneficiary_before_wei": "0",
+  "contract": "0x732f3964D6555AC87557b7936e51A50fbd9bBED1",
+  "funded": {
+    "record": {
+      "amount_wei": "1000000000000000",
+      "artifact": "picocolors@1.1.1/LICENSE",
+      "beneficiary": "0xc8ee213fc8fe85bb943f6edd6411844dd206350b",
+      "deadline": 1796198843,
+      "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750",
+      "size": 787,
+      "sponsor": "0xc05e8f0fb2daa3c0ece6dceb89215cd11755f4a7",
+      "state": "funded"
+    },
+    "locked_wei": "1000000000000000",
+    "balance_wei": "1000000000000000"
+  },
+  "released": {
+    "record": {
+      "amount_wei": "1000000000000000",
+      "artifact": "picocolors@1.1.1/LICENSE",
+      "beneficiary": "0xc8ee213fc8fe85bb943f6edd6411844dd206350b",
+      "closed_at": 1796195281,
+      "deadline": 1796198843,
+      "evidence": [
+        {
+          "bytes": 787,
+          "http": 200,
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+        },
+        {
+          "bytes": 787,
+          "http": 200,
+          "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750"
+        }
+      ],
+      "sha256": "6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750",
+      "size": 787,
+      "sponsor": "0xc05e8f0fb2daa3c0ece6dceb89215cd11755f4a7",
+      "state": "released"
+    },
+    "beneficiary_after_wei": "1000000000000000",
+    "locked_wei": "0",
+    "balance_wei": "0"
+  }
+}

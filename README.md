@@ -3,7 +3,7 @@
 **Fund a reward for a pinned release file. Pay when GenLayer validates both mirrors.**
 
 [![GenVM checks](https://github.com/moorisi/mirror-escrow/actions/workflows/checks.yml/badge.svg)](https://github.com/moorisi/mirror-escrow/actions/workflows/checks.yml)
-[Contract](contracts/mirror_escrow.py) · [Direct tests](tests/direct) · [Submission](SUBMISSION.md)
+[Contract](contracts/mirror_escrow.py) · [StudioNet](https://explorer-studio.genlayer.com/address/0x732f3964D6555AC87557b7936e51A50fbd9bBED1) · [Proof](proofs/studionet.json) · [Submission](SUBMISSION.md)
 
 A release team deposits native GEN and names a beneficiary, deadline, npm release and file. The job is to make the pinned file available on both supported mirrors. Anyone can relay delivery. The payout destination comes from the funded escrow, so the relayer cannot redirect the reward.
 
@@ -32,6 +32,21 @@ Version strings are numeric releases such as `1.1.1`. Package names are unscoped
 The contract derives jsDelivr and unpkg URLs from the pinned release and path. The leader and each validator fetch both files within the nondeterministic block, inspect HTTP status, count the raw response bytes, and hash them independently. They compare the canonical evidence and exact match decision. For either mirror, a bad status, length mismatch, or digest mismatch keeps the escrow funded. The file can be checked again until the deadline.
 
 The demo artifact is the `LICENSE` from `picocolors@1.1.1`. Both mirrors serve `787` bytes with SHA-256 `6582629e2979466878f6014313dcc2f3756c9616148682227ce3063dde310750`. The two CDNs share the npm release as their upstream. [jsDelivr bytes](https://cdn.jsdelivr.net/npm/picocolors@1.1.1/LICENSE) · [unpkg bytes](https://unpkg.com/picocolors@1.1.1/LICENSE)
+
+## StudioNet proof
+
+| Finalized transaction | Observed result | Agree votes |
+| --- | --- | --- |
+| [Deploy](https://explorer-studio.genlayer.com/tx/0xd82a226e9c00b696f87e598905d08649b166df43a525c4ca1f1c97068a34e5bf) | MirrorEscrow deployed. | 3 / 5 |
+| [Fund](https://explorer-studio.genlayer.com/tx/0xc2b5913bf403b8bc7deec2cfb36492bd17377080c0ac71d262f14e7107e71fa4) | Escrow `0` locked `0.001` test GEN. | 3 / 5 |
+| [Deliver](https://explorer-studio.genlayer.com/tx/0xcf7a83046f1fc83894ca820d1578ceabc71b39684698eed005645305e15dd0c4) | Both responses matched. A separate relayer triggered the native payout. | 3 / 5 |
+
+The demo beneficiary went from `0` to `0.001` test GEN, and the contract balance returned from `0.001` to `0`. The read-only verifier checks the finalized receipts and release record, reads the beneficiary balance, and fetches both mirrors again. [Beneficiary](https://explorer-studio.genlayer.com/address/0xC8eE213Fc8fE85bb943f6eDD6411844dD206350B) · [Hosted proof run](https://github.com/moorisi/mirror-escrow/actions/runs/46829928677)
+
+```sh
+npm ci
+npm run verify
+```
 
 ## Checks
 
